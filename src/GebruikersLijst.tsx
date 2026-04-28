@@ -1,18 +1,16 @@
 import { useState, useEffect } from "react";
 
-function WebshopProducten() {
-    const [producten, setProducten] = useState([]);
+function GebruikersLijst() {
+    const [gebruikers, setGebruikers] = useState<any[]>([]);
     const [laden, setLaden] = useState(false);
-    const [fout, setFout] = useState(null);
-    const [zoekterm, setZoekterm] = useState("");
-    const [gekozen, setGekozen] = useState(null);
+    const [fout, setFout] = useState<string | null>(null);
 
     useEffect(() => {
         setLaden(true);
-        fetch("https://jsonplaceholder.typicode.com/todos?_limit=10")
+        fetch("https://jsonplaceholder.typicode.com/users")
             .then((res) => res.json())
             .then((data) => {
-                setProducten(data);
+                setGebruikers(data);
                 setLaden(false);
             })
             .catch(() => {
@@ -21,29 +19,17 @@ function WebshopProducten() {
             });
     }, []);
 
-    const gefilterd = producten.filter((product) =>
-        product.title.toLowerCase().includes(zoekterm.toLowerCase())
-    );
-
     return (
         <div>
-            <input
-                value={zoekterm}
-                onChange={(e) => setZoekterm(e.target.value)}
-                placeholder="Zoek..."
-            />
             {laden && <p>Laden...</p>}
             {fout && <p>{fout}</p>}
             <ul>
-                {gefilterd.map((product) => (
-                    <li key={product.id} onClick={() => setGekozen(product)}>
-                        {product.title}
-                    </li>
+                {gebruikers.map((gebruiker: any) => (
+                    <li key={gebruiker.id}>{gebruiker.name}</li>
                 ))}
             </ul>
-            {gekozen && <p>Gekozen: {gekozen.title}</p>}
         </div>
     );
 }
 
-export default WebshopProducten;
+export default GebruikersLijst;

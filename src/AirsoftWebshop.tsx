@@ -8,7 +8,7 @@ import { useCart } from "./context/CartContext";
 function AirsoftWebshop() {
     const [producten, setProducten] = useState([]);
     const [laden, setLaden] = useState(false);
-    const [fout, setFout] = useState(null);
+    const [fout, setFout] = useState<string | null>(null);
     const { addToCart } = useCart();
     const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 

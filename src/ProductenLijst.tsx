@@ -1,13 +1,8 @@
 import { useState, useEffect } from "react";
-import ProductItem from "./ProductItem";
-import LaadIndicator from "./LaadIndicator";
-import TitelKop from "./TitelKop";
-import FoutMelding from "./FoutMelding";
 
 function ProductenLijst() {
-    const [producten, setProducten] = useState([]);
+    const [producten, setProducten] = useState<any[]>([]);
     const [laden, setLaden] = useState(false);
-    const [fout, setFout] = useState(null);
 
     useEffect(() => {
         setLaden(true);
@@ -21,17 +16,10 @@ function ProductenLijst() {
 
     return (
         <div>
-            <TitelKop titel="Airsoft Producten" />
-            {laden && <LaadIndicator />}
-            {fout && <FoutMelding bericht={fout} />}
+            {laden && <p>Laden...</p>}
             <ul>
-                {producten.map((product) => (
-                    <ProductItem
-                        key={product.id}
-                        titel={product.title
-                        }
-                        onClick={() => alert(product.title)}
-                    />
+                {producten.map((product: any) => (
+                    <li key={product.id}>{product.title}</li>
                 ))}
             </ul>
         </div>
